@@ -1,112 +1,93 @@
 
-import java.util.Scanner;
+// Base Class
+class Computer {
 
-// Parent Class
-class Publication {
-    String title;
-    double price;
+    int wordsize;
+    int memorysize;
+    int storagesize;
+    int speed;
 
-    // Set function
-    void set(String t, double p) {
-        title = t;
-        price = p;
+    // Default Constructor
+    Computer() {
+        wordsize = 0;
+        memorysize = 0;
+        storagesize = 0;
+        speed = 0;
     }
 
-    // Get function
-    void get(Scanner input) {
-        System.out.print("Enter title: ");
-        title = input.nextLine();
-
-        System.out.print("Enter price: ");
-        price = input.nextDouble();
-        input.nextLine();
+    // Parameterized Constructor
+    Computer(int w, int m, int s, int sp) {
+        wordsize = w;
+        memorysize = m;
+        storagesize = s;
+        speed = sp;
     }
 
-    // Display function
+    // Display Function
     void display() {
-        System.out.println("Title: " + title);
-        System.out.println("Price: " + price);
+        System.out.println("Word Size: " + wordsize + " bits");
+        System.out.println("Memory Size: " + memorysize + " MB");
+        System.out.println("Storage Size: " + storagesize + " MB");
+        System.out.println("Speed: " + speed + " MHz");
     }
 }
 
-// Child Class 1
-class Book extends Publication {
-    int pages;
+// Derived Class
+class Laptop extends Computer {
 
-    // Set function
-    void set(String t, double p, int pg) {
-        super.set(t, p);
-        pages = pg;
+    double length;
+    double width;
+    double height;
+    double weight;
+
+    // Default Constructor
+    Laptop() {
+        super();
+        length = 0;
+        width = 0;
+        height = 0;
+        weight = 0;
     }
 
-    // Get function
-    void get(Scanner input) {
-        super.get(input);
+    // Parameterized Constructor
+    Laptop(int w, int m, int s, int sp,
+           double l, double wi, double h, double wt) {
 
-        System.out.print("Enter number of pages: ");
-        pages = input.nextInt();
-        input.nextLine();
+        super(w, m, s, sp);
+
+        length = l;
+        width = wi;
+        height = h;
+        weight = wt;
     }
 
-    // Display function
+    // Display Function
     void display() {
         super.display();
-        System.out.println("Number of Pages: " + pages);
-    }
-}
 
-// Child Class 2
-class Tape extends Publication {
-    double playingTime;
-
-    // Set function
-    void set(String t, double p, double time) {
-        super.set(t, p);
-        playingTime = time;
-    }
-
-    // Get function
-    void get(Scanner input) {
-        super.get(input);
-
-        System.out.print("Enter playing time in minutes: ");
-        playingTime = input.nextDouble();
-        input.nextLine();
-    }
-
-    // Display function
-    void display() {
-        super.display();
-        System.out.println("Playing Time: " + playingTime + " minutes");
+        System.out.println("Length: " + length + " cm");
+        System.out.println("Width: " + width + " cm");
+        System.out.println("Height: " + height + " cm");
+        System.out.println("Weight: " + weight + " kg");
     }
 }
 
 // Main Class
 public class Main {
+
     public static void main(String[] args) {
 
-        Scanner input = new Scanner(System.in);
+        // Creating Computer Object
+        Computer c = new Computer(32, 8192, 512000, 3000);
 
-        // Creating Book object
-        Book b = new Book();
+        System.out.println("----- Computer Details -----");
+        c.display();
 
-        System.out.println("Enter Book Details:");
-        b.get(input);
+        // Creating Laptop Object
+        Laptop l = new Laptop(64, 16384, 1024000, 4000,
+                35.5, 24.0, 2.0, 1.8);
 
-        // Creating Tape object
-        Tape t = new Tape();
-
-        System.out.println("\nEnter Tape Details:");
-        t.get(input);
-
-        // Displaying Book details
-        System.out.println("\n--- Book Information ---");
-        b.display();
-
-        // Displaying Tape details
-        System.out.println("\n--- Tape Information ---");
-        t.display();
-
-        input.close();
+        System.out.println("\n----- Laptop Details -----");
+        l.display();
     }
 }
