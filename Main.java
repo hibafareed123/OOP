@@ -1,113 +1,112 @@
-class Circle{
-    double radius;
-    Circle(){
-        radius = 1;
 
-    }
-    Circle(double r,double x){
-        radius = r;
+import java.util.Scanner;
 
-    }
-    double circumference(){
-        return 2 * 3.14 * radius;
-    }
-    public static void main(String[] args){
-        Circle c1 = new Circle();
-        Circle c2 = new Circle(5,10);
-        System.out.println("Circumference of c1 = " + c1.circumference());
+// Parent Class
+class Publication {
+    String title;
+    double price;
 
-        System.out.println("Circumference of c1 = " + c2.circumference());
+    // Set function
+    void set(String t, double p) {
+        title = t;
+        price = p;
+    }
+
+    // Get function
+    void get(Scanner input) {
+        System.out.print("Enter title: ");
+        title = input.nextLine();
+
+        System.out.print("Enter price: ");
+        price = input.nextDouble();
+        input.nextLine();
+    }
+
+    // Display function
+    void display() {
+        System.out.println("Title: " + title);
+        System.out.println("Price: " + price);
     }
 }
 
-class Account{
-    double balance;
-    Account(){
-        balance = 0;
+// Child Class 1
+class Book extends Publication {
+    int pages;
 
+    // Set function
+    void set(String t, double p, int pg) {
+        super.set(t, p);
+        pages = pg;
     }
-    Account(double b,int x){
-        balance = b;
+
+    // Get function
+    void get(Scanner input) {
+        super.get(input);
+
+        System.out.print("Enter number of pages: ");
+        pages = input.nextInt();
+        input.nextLine();
     }
-    void deposit(double amount){
-        balance = balance + amount;
-    }
-    void withdraw(double amount){
-        balance = balance - amount;
-    }
-    public static void main(String[] args){
-        Account a1 = new Account();
-        Account a2 = new Account(5000,1);
-        a2.deposit(1000);
-        a2.withdraw(2000);
-        System.out.println("Final Balance ="+ a2.balance);
+
+    // Display function
+    void display() {
+        super.display();
+        System.out.println("Number of Pages: " + pages);
     }
 }
 
-class Distance{
-    int feet,inches;
-    Distance(){
-        feet = 0;
-        inches = 0;
-    }
-    Distance(int f,int i){
-        feet = f;
-        inches = i;
-    }
-    public void display(){
-        System.out.println("Feet ="+ feet);
-        System.out.println("Inches ="+ inches);
-    }
-    public static void main(String[] args){
-        Distance d = new Distance(5,6);
-        d.display();
+// Child Class 2
+class Tape extends Publication {
+    double playingTime;
 
+    // Set function
+    void set(String t, double p, double time) {
+        super.set(t, p);
+        playingTime = time;
+    }
+
+    // Get function
+    void get(Scanner input) {
+        super.get(input);
+
+        System.out.print("Enter playing time in minutes: ");
+        playingTime = input.nextDouble();
+        input.nextLine();
+    }
+
+    // Display function
+    void display() {
+        super.display();
+        System.out.println("Playing Time: " + playingTime + " minutes");
     }
 }
 
-class Marks{
-    int m1,m2,m3;
-    Marks(){
-        m1 = m2 =  m3 =0;
-    }
-    Marks(int a,int b,int c){
-        m1 = a;
-        m2 = b;
-        m3 = c;
-    }
-    public int sum(){
-        return m1+m2+m3;
-    }
-    public static void main(String[] args){
-        Marks m = new Marks(70,80,90);
-        System.out.println("Sum = "+ m.sum());
-    }
-}
+// Main Class
+public class Main {
+    public static void main(String[] args) {
 
-class Time{
-    int hr,min,sec;
-    Time(){
-        hr = min = sec = 0;
-    }
-    Time(int h,int m,int s){
-        hr = h;
-        min = m;
-        sec = s;
-    }
-    public void check(){
-        if (hr<= 23 && min <= 59 && sec <= 59 )
-            System.out.println("Valid Time");
-        else
-            System.out.println("Invalid Time");
+        Scanner input = new Scanner(System.in);
 
-    }
-    public void display(){
-        System.out.println(hr + ":" + min + ":" + sec);
-    }
-    public static void main(String[] args){
-        Time t = new Time(12,30,45);
-        t.check();
+        // Creating Book object
+        Book b = new Book();
+
+        System.out.println("Enter Book Details:");
+        b.get(input);
+
+        // Creating Tape object
+        Tape t = new Tape();
+
+        System.out.println("\nEnter Tape Details:");
+        t.get(input);
+
+        // Displaying Book details
+        System.out.println("\n--- Book Information ---");
+        b.display();
+
+        // Displaying Tape details
+        System.out.println("\n--- Tape Information ---");
         t.display();
 
+        input.close();
     }
 }
